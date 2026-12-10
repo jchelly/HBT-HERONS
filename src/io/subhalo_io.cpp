@@ -55,7 +55,9 @@ void SubhaloSnapshot_t::BuildHDFDataType()
   InsertMember(REncloseComoving, H5T_NATIVE_FLOAT);
   InsertMember(RHalfComoving, H5T_NATIVE_FLOAT);
   InsertMember(BoundR200CritComoving, H5T_NATIVE_FLOAT);
+  InsertMember(BoundRVirComoving, H5T_NATIVE_FLOAT);
   InsertMember(BoundM200Crit, H5T_NATIVE_FLOAT);
+  InsertMember(BoundMVir, H5T_NATIVE_FLOAT);
   InsertMember(SpecificSelfPotentialEnergy, H5T_NATIVE_FLOAT);
   InsertMember(SpecificSelfKineticEnergy, H5T_NATIVE_FLOAT);
   InsertMember(SpecificAngularMomentum, H5T_FloatVec3);

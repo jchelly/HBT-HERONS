@@ -65,7 +65,9 @@ public:
 
   // SO properties using **BOUND** subhalo particles alone, meant for quick and dirty calculations
   float BoundR200CritComoving;
+  float BoundRVirComoving;
   float BoundM200Crit;
+  float BoundMVir;
 
   // kinetic properties
   float SpecificSelfPotentialEnergy; // average specific potential energy of each particle, <phi/m>. the total potential

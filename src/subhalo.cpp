@@ -81,7 +81,9 @@ void SubhaloSnapshot_t::BuildMPIDataType()
   RegisterAttr(REncloseComoving, MPI_FLOAT, 1);
   RegisterAttr(RHalfComoving, MPI_FLOAT, 1);
   RegisterAttr(BoundR200CritComoving, MPI_FLOAT, 1);
+  RegisterAttr(BoundRVirComoving, MPI_FLOAT, 1)
   RegisterAttr(BoundM200Crit, MPI_FLOAT, 1);
+  RegisterAttr(BoundMVir, MPI_FLOAT, 1)
   RegisterAttr(SpecificSelfPotentialEnergy, MPI_FLOAT, 1);
   RegisterAttr(SpecificSelfKineticEnergy, MPI_FLOAT, 1);
   RegisterAttr(SpecificAngularMomentum[0], MPI_FLOAT, 3);
@@ -187,7 +189,9 @@ void Subhalo_t::CalculateProfileProperties(const Snapshot_t &epoch)
   HBTReal RHalfComoving;
 
   HBTReal BoundR200CritComoving;
+  HBTReal BoundRVirComoving;
   HBTReal BoundM200Crit;
+  HBTReal BoundMVir;
    */
   if (Nbound <= 1)
   {
@@ -196,7 +200,9 @@ void Subhalo_t::CalculateProfileProperties(const Snapshot_t &epoch)
     REncloseComoving = 0.;
     RHalfComoving = 0.;
     BoundR200CritComoving = 0.;
+    BoundRVirComoving = 0.;
     BoundM200Crit = 0.;
+    BoundMVir = 0.;
     return;
   }
   HBTReal VelocityUnit = PhysicalConst::G / epoch.Cosmology.ScaleFactor;
@@ -236,6 +242,10 @@ void Subhalo_t::CalculateProfileProperties(const Snapshot_t &epoch)
   RHalfComoving = prof[half_mass_index].r;
   REncloseComoving = prof[Nbound - 1].r;
 
+
+  HBTReal virialF_tophat, virialF_b200, virialF_c200;
+  epoch.HaloVirialFactors(virialF_tophat, virialF_b200, virialF_c200);
+  epoch.SphericalOverdensitySize(BoundMVir, BoundRVirComoving, virialF_tophat, prof);
   epoch.SphericalOverdensitySize(BoundM200Crit, BoundR200CritComoving, 200., prof);
 
   if (VmaxPhysical >= LastMaxVmaxPhysical)
