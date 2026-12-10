@@ -186,8 +186,8 @@ void Subhalo_t::CalculateProfileProperties(const Snapshot_t &epoch)
   HBTReal REncloseComoving;
   HBTReal RHalfComoving;
 
-  HBTReal R200CritComoving;
-  HBTReal M200Crit;
+  HBTReal BoundR200CritComoving;
+  HBTReal BoundM200Crit;
    */
   if (Nbound <= 1)
   {
