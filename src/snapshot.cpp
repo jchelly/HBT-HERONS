@@ -334,12 +334,13 @@ void Snapshot_t::SphericalOverdensitySize2(float &Mvir, float &Rvir, HBTReal Vir
 
 void Snapshot_t::HaloVirialFactors(HBTReal &virialF_tophat, HBTReal &virialF_b200, HBTReal &virialF_c200) const
 {
-  HBTReal Hratio, x;
+  HBTReal Hratio, x, OmegaZ;
   Hratio = Cosmology.Hz / PhysicalConst::H0;
-  x = Cosmology.OmegaZ - 1;
+  OmegaZ = Cosmology.OmegaM0 / (Cosmology.ScaleFactor * Cosmology.ScaleFactor * Cosmology.ScaleFactor) / Hratio / Hratio;
+  x = OmegaZ - 1;
   virialF_tophat = 18.0 * 3.1416 * 3.1416 + 82.0 * x - 39.0 * x * x; //<Rho_vir>/Rho_cri
   virialF_c200 = 200.;
-  virialF_b200 = 200. * Cosmology.OmegaZ; // virialF w.r.t contemporary critical density
+  virialF_b200 = 200. * OmegaZ; // virialF w.r.t contemporary critical density
 }
 
 void ParticleSnapshot_t::ClearParticles()
