@@ -128,6 +128,7 @@ public:
   void SphericalOverdensitySize(float &Mvir, float &Rvir, HBTReal VirialFactor, const std::vector<RadMassVel_t> &prof) const;
   void SphericalOverdensitySize2(float &Mvir, float &Rvir, HBTReal VirialFactor, const std::vector<HBTReal> &RSorted,
                                  HBTReal ParticleMass) const;
+  void HaloVirialFactors(HBTReal &virialF_tophat, HBTReal &virialF_b200, HBTReal &virialF_c200) const;
   void RelativeVelocity(const HBTxyz &targetPos, const HBTxyz &targetVel, const HBTxyz &refPos, const HBTxyz &refVel,
                         HBTxyz &relativeVel) const;
 };
