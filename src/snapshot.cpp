@@ -264,8 +264,12 @@ void Snapshot_t::SphericalOverdensitySize(float &Mvir, float &Rvir, HBTReal Viri
  *
  * Brute-force method to scan from most-distant particle.
  *
+ * Mvir and Rvir are set to zero if no radius satisfies the overdensity criterion.
  */
 {
+  Mvir = 0;
+  Rvir = 0;
+
   HBTReal RhoVirial = VirialFactor * Cosmology.Hz * Cosmology.Hz / 2.0 / PhysicalConst::G * Cosmology.ScaleFactor *
                       Cosmology.ScaleFactor * Cosmology.ScaleFactor;
 
