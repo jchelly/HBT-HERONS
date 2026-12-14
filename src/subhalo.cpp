@@ -81,9 +81,9 @@ void SubhaloSnapshot_t::BuildMPIDataType()
   RegisterAttr(REncloseComoving, MPI_FLOAT, 1);
   RegisterAttr(RHalfComoving, MPI_FLOAT, 1);
   RegisterAttr(BoundR200CritComoving, MPI_FLOAT, 1);
-  RegisterAttr(BoundRVirComoving, MPI_FLOAT, 1)
+  RegisterAttr(BoundRVirComoving, MPI_FLOAT, 1);
   RegisterAttr(BoundM200Crit, MPI_FLOAT, 1);
-  RegisterAttr(BoundMVir, MPI_FLOAT, 1)
+  RegisterAttr(BoundMVir, MPI_FLOAT, 1);
   RegisterAttr(SpecificSelfPotentialEnergy, MPI_FLOAT, 1);
   RegisterAttr(SpecificSelfKineticEnergy, MPI_FLOAT, 1);
   RegisterAttr(SpecificAngularMomentum[0], MPI_FLOAT, 3);
