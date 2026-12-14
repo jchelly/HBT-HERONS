@@ -34,6 +34,7 @@ Different ways to quantify how massive a subhalo is.
 |              `MboundType`               | The total mass of particles bound to the subhalo, classified according to their particle type.                                                       |
 |             `VmaxPhysical`              | The maximum value of the circularised rotation curve of the subhalo. The centre of the aperture used to compute this quantity corresponds to `ComovingMostBoundPosition`.                                                                            |
 |             `BoundM200Crit`             | Mass of a region with a spherical overdensity of 200 times the critical density of the universe. Only the bound mass of the subhalo itself is included. It is computed for every subhalo with more than one bound particle, and equals 0 otherwise. The centre of the aperture used to compute this quantity corresponds to `ComovingMostBoundPosition`. |
+|               `BoundMVir`               | Mass of a region with a spherical overdensity of Delta_vir times the critical density of the universe, where Delta_vir = 18pi^2 + 82x - 39x^2 with x = Omega_m(z) - 1 (Bryan & Norman 1998, assumes a flat universe). Only the bound mass of the subhalo itself is included. It is computed for every subhalo with more than one bound particle, and equals 0 otherwise. The centre of the aperture used to compute this quantity corresponds to `ComovingMostBoundPosition`. |
 
 !!! warning
 
@@ -51,6 +52,7 @@ Different ways to quantify the size of a subhalo.
 |             `RHalfComoving`             | The smallest comoving radius that encloses 50% of the total bound mass. The centre of the aperture used to compute this quantity corresponds to `ComovingMostBoundPosition`.                                                                                                     |
 |           `REncloseComoving`            | The smallest comoving radius that encloses 100% of the total bound mass. Useful when interested in doing spatial masking. The centre of the aperture used to compute this quantity corresponds to `ComovingMostBoundPosition`.                                                                |
 |         `BoundR200CritComoving`         | The comoving radius of a sphere enclosing a mean density that is 200 times the critical density of the Universe. Only the bound mass of the subhalo itself is included. It is computed for every subhalo with more than one bound particle, and equals 0 otherwise. The centre of the aperture used to compute this quantity corresponds to `ComovingMostBoundPosition`.  |
+|           `BoundRVirComoving`           | The comoving radius of a sphere enclosing a mean density that is Delta_vir times the critical density of the Universe, with Delta_vir from Bryan & Norman (1998) as for `BoundMVir`. Only the bound mass of the subhalo itself is included. It is computed for every subhalo with more than one bound particle, and equals 0 otherwise. The centre of the aperture used to compute this quantity corresponds to `ComovingMostBoundPosition`. |
 
 #### Position metrics
 
