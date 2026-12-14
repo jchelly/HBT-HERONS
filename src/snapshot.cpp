@@ -1,6 +1,7 @@
 #include <iostream>
 #include <assert.h>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <mpi.h>
@@ -338,7 +339,7 @@ void Snapshot_t::HaloVirialFactors(HBTReal &virialF_tophat, HBTReal &virialF_b20
   Hratio = Cosmology.Hz / PhysicalConst::H0;
   OmegaZ = Cosmology.OmegaM0 / (Cosmology.ScaleFactor * Cosmology.ScaleFactor * Cosmology.ScaleFactor) / Hratio / Hratio;
   x = OmegaZ - 1;
-  virialF_tophat = 18.0 * 3.1416 * 3.1416 + 82.0 * x - 39.0 * x * x; //<Rho_vir>/Rho_cri
+  virialF_tophat = 18.0 * M_PI * M_PI + 82.0 * x - 39.0 * x * x; //<Rho_vir>/Rho_cri
   virialF_c200 = 200.;
   virialF_b200 = 200. * OmegaZ; // virialF w.r.t contemporary critical density
 }
